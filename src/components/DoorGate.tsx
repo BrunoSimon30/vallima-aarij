@@ -149,7 +149,7 @@ export function DoorGate({
                       <p
                         dir="rtl"
                         lang="ar"
-                        className="font-arabic text-gold text-base leading-relaxed mb-2"
+                        className="font-arabic text-gold text-[15px] sm:text-base leading-relaxed mb-2"
                       >
                         بسم الله الرحمن الرحيم
                       </p>
