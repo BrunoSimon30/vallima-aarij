@@ -204,7 +204,7 @@ export function Invitation() {
             variants={fadeUp}
             className="mt-2 text-sm text-muted-foreground tracking-wide"
           >
-            D/O Late Tahir Ameen
+            D/O Late Tahir Amin
           </motion.p>
 
           <motion.div variants={fadeUp}>
@@ -340,7 +340,7 @@ export function Invitation() {
           </p>
           <p className="mt-6 text-foreground">
             May Allah bless {EVENT.groomShort} and {EVENT.bride} with sakoon, barakah, and a
-            home filled with light. Ameen.
+            home filled with light. Amin.
           </p>
         </div>
       </Section>
