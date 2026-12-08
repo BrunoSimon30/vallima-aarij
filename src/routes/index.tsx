@@ -80,7 +80,13 @@ function Index() {
                 transition={{ duration: 0.3 }}
                 className="overflow-hidden"
               >
-                <p className="font-arabic text-gold text-xl mb-2">بسم الله</p>
+                <p
+                  dir="rtl"
+                  lang="ar"
+                  className="font-arabic text-gold text-lg sm:text-xl mb-2 leading-relaxed"
+                >
+                  بسم الله الرحمن الرحيم
+                </p>
                 <p className="font-display italic text-2xl sm:text-3xl text-foreground/85 mb-2 tracking-tight">
                   Valima
                 </p>

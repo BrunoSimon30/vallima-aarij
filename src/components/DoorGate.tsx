@@ -146,7 +146,13 @@ export function DoorGate({
                         aria-hidden
                       />
 
-                      <p className="font-arabic text-gold text-lg mb-2">بسم الله</p>
+                      <p
+                        dir="rtl"
+                        lang="ar"
+                        className="font-arabic text-gold text-base leading-relaxed mb-2"
+                      >
+                        بسم الله الرحمن الرحيم
+                      </p>
                       <div className="gold-divider w-12 mx-auto mb-3" />
                       <p className="text-[9px] tracking-[0.32em] uppercase text-[oklch(0.48_0.05_165)]">
                         Valima Reception
