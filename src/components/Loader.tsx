@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Sparkles } from "lucide-react";
 
 export function Loader() {
   return (
@@ -6,7 +7,7 @@ export function Loader() {
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden px-6 pt-16 sm:pt-24 pb-12"
+      className="fixed inset-x-0 top-0 z-[100] min-h-screen flex items-center justify-center overflow-hidden px-6 pt-16 sm:pt-24 pb-12"
       style={{
         background:
           "radial-gradient(ellipse 85% 60% at 50% 40%, oklch(0.94 0.035 145) 0%, oklch(0.97 0.015 155) 50%, var(--background) 80%)",
@@ -27,8 +28,9 @@ export function Loader() {
           Opening the doors
         </p>
 
-        {/* Matches DoorGate footprint so size never jumps */}
+        {/* Same stack as DoorGate, including the button, so the doors do not jump */}
         <div className="flex flex-col items-center w-full max-w-[min(100%,420px)] mx-auto">
+          <div className="relative w-full">
           <div
             className="relative w-full aspect-[3/4] max-h-[min(56vh,440px)] mb-16"
             aria-hidden
@@ -96,6 +98,12 @@ export function Loader() {
                 </motion.div>
               </div>
             </div>
+          </div>
+          </div>
+          <div className="envelope-cta mt-20 invisible pointer-events-none" aria-hidden>
+            <Sparkles className="size-3.5 opacity-80" />
+            <span>Open the doors</span>
+            <Sparkles className="size-3.5 opacity-80" />
           </div>
         </div>
       </div>
