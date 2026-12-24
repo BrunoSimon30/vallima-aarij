@@ -60,51 +60,52 @@ export function AmbienceToggle({ playWhenReady = false }: AmbienceToggleProps) {
     fadeRef.current = requestAnimationFrame(step);
   };
 
-  const waitForSource = (audio: HTMLAudioElement, src: string) =>
-    new Promise<void>((resolve, reject) => {
-      if (audio.readyState >= 3) {
-        resolve();
-        return;
-      }
-      const onReady = () => {
-        cleanup();
-        resolve();
-      };
-      const onErr = () => {
-        cleanup();
-        reject(new Error("load failed"));
-      };
-      const cleanup = () => {
-        audio.removeEventListener("canplaythrough", onReady);
-        audio.removeEventListener("error", onErr);
-      };
-      audio.addEventListener("canplaythrough", onReady);
-      audio.addEventListener("error", onErr);
-      audio.src = src;
-      audio.load();
-    });
+  const ensureAudio = () => {
+    if (audioRef.current) return audioRef.current;
+    const audio = new Audio(LOCAL_SONG);
+    audio.preload = "auto";
+    audio.loop = true;
+    audio.volume = 0;
+    audioRef.current = audio;
+    return audio;
+  };
 
-  const startSong = useCallback(async () => {
-    if (audioRef.current && !audioRef.current.paused) {
+  /* play() must run in the same turn as the click, or the browser blocks it */
+  const playFromGesture = useCallback(() => {
+    if (userMutedRef.current) return;
+    const audio = ensureAudio();
+    if (!audio.paused) {
       setOn(true);
       startedRef.current = true;
       return;
     }
 
-    stopAudio();
-    const audio = new Audio();
-    audio.preload = "auto";
-    audio.loop = true;
-    audio.volume = 0;
-    audioRef.current = audio;
+    const playAttempt = audio.play();
+    startedRef.current = true;
+    void playAttempt
+      .then(() => {
+        if (audioRef.current !== audio || userMutedRef.current) return;
+        fadeVolume(audio, TARGET_VOLUME);
+        setOn(true);
+      })
+      .catch(() => {
+        startedRef.current = false;
+        setOn(false);
+      });
+  }, []);
 
-    await waitForSource(audio, LOCAL_SONG);
-    if (!audioRef.current) return;
+  const startSong = useCallback(async () => {
+    const audio = ensureAudio();
+    if (!audio.paused) {
+      setOn(true);
+      startedRef.current = true;
+      return;
+    }
     await audio.play();
     fadeVolume(audio, TARGET_VOLUME);
     setOn(true);
     startedRef.current = true;
-  }, [stopAudio]);
+  }, []);
 
   const tryPlay = useCallback(async () => {
     if (userMutedRef.current || tryingRef.current) return;
@@ -115,13 +116,13 @@ export function AmbienceToggle({ playWhenReady = false }: AmbienceToggleProps) {
     try {
       await startSong();
     } catch {
-      stopAudio();
       startedRef.current = false;
+      setOn(false);
     } finally {
       tryingRef.current = false;
       setBusy(false);
     }
-  }, [startSong, stopAudio]);
+  }, [startSong]);
 
   /* Try autoplay as soon as page is ready */
   useEffect(() => {
@@ -134,14 +135,21 @@ export function AmbienceToggle({ playWhenReady = false }: AmbienceToggleProps) {
     return () => window.clearTimeout(timer);
   }, [playWhenReady, tryPlay]);
 
-  /* If browser blocked autoplay, start on first tap / key */
+  /* Preload so the first click can start playback immediately */
   useEffect(() => {
-    if (!playWhenReady || userMutedRef.current) return;
+    ensureAudio();
+  }, []);
 
-    const onInteract = () => {
+  /* Start on the first click anywhere, not only on the door button */
+  useEffect(() => {
+    if (!playWhenReady) return;
+
+    const onInteract = (event: Event) => {
       if (userMutedRef.current) return;
+      const target = event.target;
+      if (target instanceof Element && target.closest("[data-ambience-toggle]")) return;
       if (startedRef.current && audioRef.current && !audioRef.current.paused) return;
-      void tryPlay();
+      playFromGesture();
     };
 
     document.addEventListener("pointerdown", onInteract, { passive: true });
@@ -153,7 +161,7 @@ export function AmbienceToggle({ playWhenReady = false }: AmbienceToggleProps) {
       document.removeEventListener("keydown", onInteract);
       document.removeEventListener("touchstart", onInteract);
     };
-  }, [playWhenReady, tryPlay]);
+  }, [playWhenReady, playFromGesture]);
 
   const toggle = async () => {
     if (busy) return;
@@ -192,6 +200,7 @@ export function AmbienceToggle({ playWhenReady = false }: AmbienceToggleProps) {
   return (
     <button
       type="button"
+      data-ambience-toggle=""
       onClick={toggle}
       disabled={busy}
       title={on ? "Mute — My Heart Will Go On" : "Play — My Heart Will Go On (loop)"}
