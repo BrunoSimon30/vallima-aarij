@@ -64,7 +64,7 @@ export function DoorGate({
             className="absolute inset-[8%] rounded-2xl pointer-events-none"
             style={{
               background:
-                "radial-gradient(ellipse at center, oklch(0.88 0.06 95 / 0.75), oklch(0.85 0.05 160 / 0.35), transparent 70%)",
+                "radial-gradient(ellipse at center, oklch(0.86 0.045 324 / 0.7), oklch(0.8 0.05 324 / 0.35), transparent 70%)",
               filter: "blur(18px)",
             }}
             animate={{
@@ -83,15 +83,15 @@ export function DoorGate({
             className="absolute inset-0 rounded-2xl overflow-hidden shadow-luxe"
             style={{
               background:
-                "linear-gradient(180deg, oklch(0.78 0.05 150), oklch(0.62 0.06 170))",
+                "linear-gradient(180deg, oklch(0.68 0.055 324), #7d5a80)",
               padding: 10,
             }}
           >
             <div
               className="relative h-full w-full rounded-xl overflow-hidden"
               style={{
-                background: "oklch(0.28 0.04 175)",
-                boxShadow: "inset 0 0 0 1px oklch(0.75 0.08 90 / 0.35)",
+                background: "oklch(0.28 0.04 324)",
+                boxShadow: "inset 0 0 0 1px oklch(0.72 0.05 324 / 0.4)",
                 perspective: 1200,
                 transformStyle: "preserve-3d",
               }}
@@ -104,7 +104,7 @@ export function DoorGate({
                 transition={{ duration: 0.7, delay: 0.12 }}
                 style={{
                   background:
-                    "linear-gradient(180deg, oklch(0.94 0.03 145) 0%, oklch(0.9 0.04 155) 45%, oklch(0.86 0.045 165) 100%)",
+                    "linear-gradient(180deg, oklch(0.95 0.022 324) 0%, oklch(0.91 0.03 324) 45%, oklch(0.86 0.04 324) 100%)",
                 }}
               />
 
@@ -122,10 +122,10 @@ export function DoorGate({
                       className="relative w-full max-w-[240px] sm:max-w-[260px] rounded-2xl px-5 py-8 sm:py-9 text-center"
                       style={{
                         background:
-                          "linear-gradient(165deg, oklch(0.995 0.008 140) 0%, oklch(0.96 0.025 150) 100%)",
-                        border: "1px solid oklch(0.72 0.08 90 / 0.45)",
+                          "linear-gradient(165deg, oklch(0.995 0.006 324) 0%, oklch(0.96 0.022 324) 100%)",
+                        border: "1px solid oklch(0.62 0.055 324 / 0.45)",
                         boxShadow:
-                          "0 18px 40px -16px oklch(0.4 0.05 170 / 0.35), inset 0 0 0 1px oklch(0.85 0.04 145 / 0.6)",
+                          "0 18px 40px -16px oklch(0.4 0.05 324 / 0.35), inset 0 0 0 1px oklch(0.86 0.03 324 / 0.6)",
                       }}
                     >
                       {/* Corner ornaments */}
@@ -154,15 +154,15 @@ export function DoorGate({
                         بسم الله الرحمن الرحيم
                       </p>
                       <div className="gold-divider w-12 mx-auto mb-3" />
-                      <p className="text-[9px] tracking-[0.32em] uppercase text-[oklch(0.48_0.05_165)]">
+                      <p className="text-[9px] tracking-[0.32em] uppercase text-[oklch(0.48_0.05_324)]">
                         Valima Reception
                       </p>
-                      <p className="font-display italic text-2xl sm:text-[1.75rem] mt-3 leading-snug text-[oklch(0.32_0.05_175)]">
+                      <p className="font-display italic text-2xl sm:text-[1.75rem] mt-3 leading-snug text-[oklch(0.32_0.05_324)]">
                         {titleName}
                       </p>
                       <div className="gold-divider w-12 mx-auto mt-3 mb-2" />
                       <p className="font-arabic text-gold text-xl">{eventUrdu}</p>
-                      <p className="mt-3 text-[10px] tracking-[0.2em] uppercase text-[oklch(0.52_0.04_160)]">
+                      <p className="mt-3 text-[10px] tracking-[0.2em] uppercase text-[oklch(0.5_0.04_324)]">
                         Welcome
                       </p>
                     </div>
@@ -212,9 +212,9 @@ export function DoorGate({
                   className="size-12 sm:size-14 rounded-full flex items-center justify-center"
                   style={{
                     background:
-                      "radial-gradient(circle at 30% 28%, oklch(0.82 0.1 90), oklch(0.55 0.1 165))",
+                      "radial-gradient(circle at 30% 28%, oklch(0.72 0.055 324), #7d5a80)",
                     boxShadow:
-                      "0 6px 20px oklch(0.4 0.06 170 / 0.45), inset 0 -2px 6px oklch(0.3 0.05 175 / 0.35)",
+                      "0 6px 20px oklch(0.4 0.06 324 / 0.45), inset 0 -2px 6px oklch(0.3 0.05 324 / 0.35)",
                   }}
                   animate={
                     stage === "closed"
@@ -291,26 +291,26 @@ function DoorPanel({
       className="absolute inset-0"
       style={{
         background: isLeft
-          ? "linear-gradient(115deg, oklch(0.94 0.025 145) 0%, oklch(0.88 0.04 155) 100%)"
-          : "linear-gradient(245deg, oklch(0.94 0.025 145) 0%, oklch(0.88 0.04 155) 100%)",
+          ? "linear-gradient(115deg, oklch(0.95 0.02 324) 0%, oklch(0.88 0.035 324) 100%)"
+          : "linear-gradient(245deg, oklch(0.95 0.02 324) 0%, oklch(0.88 0.035 324) 100%)",
         boxShadow: closed
-          ? `${isLeft ? "4px" : "-4px"} 0 18px oklch(0.35 0.04 170 / 0.18)`
+          ? `${isLeft ? "4px" : "-4px"} 0 18px oklch(0.35 0.04 324 / 0.18)`
           : "none",
-        borderRight: isLeft ? "1px solid oklch(0.72 0.08 90 / 0.45)" : undefined,
-        borderLeft: !isLeft ? "1px solid oklch(0.72 0.08 90 / 0.45)" : undefined,
+        borderRight: isLeft ? "1px solid oklch(0.62 0.055 324 / 0.45)" : undefined,
+        borderLeft: !isLeft ? "1px solid oklch(0.62 0.055 324 / 0.45)" : undefined,
       }}
     >
       <div
         className="absolute inset-3 rounded-md pointer-events-none"
         style={{
-          border: "1px solid oklch(0.7 0.08 90 / 0.4)",
-          boxShadow: "inset 0 0 0 6px oklch(0.9 0.03 150 / 0.35)",
+          border: "1px solid oklch(0.62 0.055 324 / 0.42)",
+          boxShadow: "inset 0 0 0 6px oklch(0.9 0.025 324 / 0.4)",
         }}
       />
       <div
         className="absolute inset-x-5 top-[12%] h-[28%] rounded-t-full pointer-events-none opacity-50"
         style={{
-          border: "1px solid oklch(0.68 0.08 90 / 0.45)",
+          border: "1px solid oklch(0.62 0.055 324 / 0.45)",
           borderBottom: "none",
         }}
       />
@@ -325,8 +325,8 @@ function DoorPanel({
           className="w-2 h-8 rounded-full"
           style={{
             background:
-              "linear-gradient(180deg, oklch(0.8 0.1 90), oklch(0.58 0.1 70))",
-            boxShadow: "0 2px 6px oklch(0.4 0.05 80 / 0.35)",
+              "linear-gradient(180deg, oklch(0.72 0.05 324), #7d5a80)",
+            boxShadow: "0 2px 6px oklch(0.4 0.05 324 / 0.35)",
           }}
         />
       </div>

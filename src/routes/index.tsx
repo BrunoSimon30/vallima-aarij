@@ -59,14 +59,14 @@ function Index() {
               className="absolute inset-0 -z-10"
               style={{
                 background:
-                  "radial-gradient(ellipse 85% 60% at 50% 40%, oklch(0.94 0.035 145) 0%, oklch(0.97 0.015 155) 50%, var(--background) 80%)",
+                  "radial-gradient(ellipse 85% 60% at 50% 40%, oklch(0.94 0.03 324) 0%, oklch(0.97 0.014 324) 50%, var(--background) 80%)",
               }}
             />
             <div
               className="absolute inset-0 -z-10 opacity-40 pointer-events-none"
               style={{
                 background:
-                  "radial-gradient(circle at 15% 85%, oklch(0.86 0.05 95 / 0.45), transparent 42%), radial-gradient(circle at 90% 15%, oklch(0.84 0.05 175 / 0.3), transparent 38%)",
+                  "radial-gradient(circle at 15% 85%, oklch(0.88 0.04 324 / 0.4), transparent 42%), radial-gradient(circle at 90% 15%, oklch(0.84 0.05 324 / 0.32), transparent 38%)",
               }}
             />
 

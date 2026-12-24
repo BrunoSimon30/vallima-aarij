@@ -74,7 +74,7 @@ export function Envelope({
             className="absolute -inset-10 rounded-full blur-3xl opacity-40 pointer-events-none"
             style={{
               background:
-                "radial-gradient(circle, oklch(0.78 0.08 95 / 0.55), oklch(0.7 0.06 170 / 0.25), transparent 70%)",
+                "radial-gradient(circle, oklch(0.78 0.05 324 / 0.5), oklch(0.68 0.06 324 / 0.25), transparent 70%)",
             }}
           />
 
@@ -82,12 +82,12 @@ export function Envelope({
             className="absolute inset-0 rounded-lg shadow-luxe overflow-hidden"
             style={{
               background:
-                "linear-gradient(165deg, oklch(0.985 0.01 145) 0%, oklch(0.92 0.035 155) 100%)",
+                "linear-gradient(165deg, oklch(0.985 0.008 324) 0%, oklch(0.92 0.03 324) 100%)",
             }}
             animate={
               stage === "closed"
                 ? { y: [0, -6, 0] }
-                : { y: 0, boxShadow: "0 24px 55px -18px oklch(0.45 0.05 170 / 0.35)" }
+                : { y: 0, boxShadow: "0 24px 55px -18px oklch(0.42 0.05 324 / 0.35)" }
             }
             transition={
               stage === "closed"
@@ -99,7 +99,7 @@ export function Envelope({
               className="absolute left-0 top-[42%] bottom-0 w-[18%] pointer-events-none opacity-45"
               style={{
                 background:
-                  "linear-gradient(90deg, oklch(0.82 0.04 155), transparent)",
+                  "linear-gradient(90deg, oklch(0.82 0.035 324), transparent)",
                 clipPath: "polygon(0 0, 100% 35%, 100% 100%, 0 100%)",
               }}
             />
@@ -107,7 +107,7 @@ export function Envelope({
               className="absolute right-0 top-[42%] bottom-0 w-[18%] pointer-events-none opacity-45"
               style={{
                 background:
-                  "linear-gradient(-90deg, oklch(0.82 0.04 155), transparent)",
+                  "linear-gradient(-90deg, oklch(0.82 0.035 324), transparent)",
                 clipPath: "polygon(100% 0, 0 35%, 0 100%, 100% 100%)",
               }}
             />
@@ -116,7 +116,7 @@ export function Envelope({
               className="absolute inset-x-0 bottom-0 h-[55%] z-[2] pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(180deg, transparent 0%, oklch(0.86 0.045 150) 100%)",
+                  "linear-gradient(180deg, transparent 0%, oklch(0.86 0.035 324) 100%)",
                 clipPath: "polygon(0 100%, 50% 22%, 100% 100%)",
               }}
             />
@@ -140,7 +140,7 @@ export function Envelope({
               style={{
                 clipPath: "polygon(0 0, 100% 0, 50% 100%)",
                 background:
-                  "linear-gradient(180deg, oklch(0.4 0.04 170 / 0.28), transparent 90%)",
+                  "linear-gradient(180deg, oklch(0.4 0.04 324 / 0.28), transparent 90%)",
               }}
               initial={{ opacity: 0 }}
               animate={{ opacity: isOpen ? 1 : 0 }}
@@ -175,12 +175,12 @@ export function Envelope({
                   className="absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(180deg, oklch(0.95 0.02 145) 0%, oklch(0.88 0.04 155) 100%)",
+                      "linear-gradient(180deg, oklch(0.95 0.018 324) 0%, oklch(0.88 0.032 324) 100%)",
                     clipPath: "polygon(0 0, 100% 0, 50% 100%)",
                     backfaceVisibility: "hidden",
                     boxShadow: isOpen
                       ? "none"
-                      : "0 8px 20px oklch(0.45 0.04 170 / 0.16)",
+                      : "0 8px 20px oklch(0.42 0.04 324 / 0.16)",
                   }}
                 />
 
@@ -197,9 +197,9 @@ export function Envelope({
                     className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center"
                     style={{
                       background:
-                        "radial-gradient(circle at 32% 28%, oklch(0.72 0.1 90), oklch(0.45 0.09 175))",
-                      boxShadow:
-                        "0 4px 16px oklch(0.4 0.08 170 / 0.4), inset 0 -2px 5px oklch(0.3 0.06 175 / 0.35)",
+                        "radial-gradient(circle at 32% 28%, oklch(0.7 0.055 324), #7d5a80)",
+                        boxShadow:
+                        "0 4px 16px oklch(0.4 0.07 324 / 0.4), inset 0 -2px 5px oklch(0.3 0.05 324 / 0.35)",
                     }}
                     animate={
                       stage === "closed"
@@ -244,7 +244,7 @@ export function Envelope({
                   scale: { duration: CARD_RISE, delay: CARD_DELAY },
                 }}
               >
-                <div className="rounded-md border border-gold/30 bg-[oklch(0.995_0.005_145)] px-5 py-8 sm:py-9 text-center shadow-luxe">
+                <div className="rounded-md border border-gold/30 bg-[oklch(0.995_0.006_324)] px-5 py-8 sm:py-9 text-center shadow-luxe">
                   <div className="gold-divider w-16 mx-auto mb-4" />
                   <p className="text-[9px] tracking-[0.35em] uppercase text-muted-foreground">
                     {eventLabel}

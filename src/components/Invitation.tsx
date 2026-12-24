@@ -78,7 +78,7 @@ function FloatingFlower({
   const hues = [
     { petal: "oklch(0.78 0.12 20)", center: "oklch(0.82 0.12 90)" },
     { petal: "oklch(0.8 0.1 350)", center: "oklch(0.85 0.1 85)" },
-    { petal: "oklch(0.76 0.08 145)", center: "oklch(0.8 0.11 90)" },
+    { petal: "oklch(0.72 0.07 324)", center: "oklch(0.84 0.04 324)" },
   ][variant % 3];
 
   return (
@@ -96,7 +96,7 @@ function FloatingFlower({
         />
       ))}
       <circle cx="32" cy="32" r="8" fill={hues.center} />
-      <circle cx="32" cy="32" r="3.5" fill="oklch(0.92 0.06 95 / 0.9)" />
+      <circle cx="32" cy="32" r="3.5" fill="oklch(0.92 0.03 324 / 0.9)" />
     </svg>
   );
 }
